@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galerie David-Romain Levasseur</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <button class="brand" data-go="facade" aria-label="Retour à l'accueil">
+    <img src="images/oeuvres/logo.png" alt="Logo DLR">
+    <span><b>DAVID-ROMAIN LEVASSEUR</b><small>SCULPTEUR</small></span>
+  </button>
+  <nav>
+    <button data-go="collections">COLLECTIONS</button>
+    <button data-go="gardiens">LES GARDIENS</button>
+    <button data-go="atelier">L'ATELIER</button>
+  </nav>
+</header>
+<main>
+<section id="facade" class="screen active scene facade">
+  <div class="shade"></div>
+  <div class="hero-copy">
+    <span class="kicker">GALERIE</span>
+    <h1>DAVID-ROMAIN<br>LEVASSEUR</h1>
+    <p>SCULPTURES CONTEMPORAINES</p>
+    <em>De la matière à l'émotion</em>
+  </div>
+  <button class="enter" id="open-main">ENTRER DANS LA GALERIE <span>⌄</span></button>
+</section>
+
+<section id="porte" class="screen scene porte">
+  <div class="shade light"></div>
+  <div class="door left"></div><div class="door right"></div>
+  <button class="enter" id="pass-threshold">PASSER LE SEUIL <span>⌄</span></button>
+</section>
+
+<section id="vestibule" class="screen scene vestibule">
+  <button class="back" data-go="porte">← RETOUR</button>
+  <div class="quote">LA MATIÈRE N'EST JAMAIS UNE FIN.<br>ELLE EST LE DÉBUT D'UNE ÉMOTION.<small>D.-R. LEVASSEUR</small></div>
+  <button class="enter" data-go="collections">DÉCOUVRIR LES COLLECTIONS <span>⌄</span></button>
+</section>
+
+<section id="collections" class="screen scene collections">
+  <button class="back" data-go="vestibule">← RETOUR AU VESTIBULE</button>
+  <div class="collections-title">LES COLLECTIONS <span>—</span> LES UNIVERS</div>
+  <div class="hotspots">
+    <button class="hotspot h1" data-go="gardiens"><b>LES GARDIENS</b><small>PROTÉGER</small></button>
+    <button class="hotspot h2"><b>LES CŒURS</b><small>DONNER</small></button>
+    <button class="hotspot h3"><b>LE VIVANT</b><small>GRANDIR</small></button>
+    <button class="hotspot h4"><b>LES MONDES</b><small>IMAGINER</small></button>
+    <button class="hotspot h5"><b>MONUMENTALES</b><small>HABITER</small></button>
+  </div>
+  <div class="hint">CHOISIR UN UNIVERS <span>⌄</span></div>
+</section>
+
+<section id="gardiens" class="screen scene gardiens">
+  <button class="back" data-go="collections">← RETOUR AUX COLLECTIONS</button>
+  <div class="universe-copy"><span>L'UNIVERS DES</span><h2>GARDIENS</h2><p>PROTÉGER L'INVISIBLE</p></div>
+  <button class="enter" id="enter-guardians">ENTRER DANS L'ESPACE <span>⌄</span></button>
+</section>
+
+<section id="gardiens-room" class="screen gardiens-room">
+  <button class="back" data-go="gardiens">← RETOUR À L'ENTRÉE</button>
+  <div class="room-title"><span>COLLECTION I</span><h2>LES GARDIENS</h2></div>
+  <div class="works-grid">
+    <article class="work featured" data-go="oeuvre">
+      <img src="images/oeuvres/gardien-face.png" alt="Le Gardien du Cœur">
+      <div><small>01</small><h3>LE GARDIEN DU CŒUR</h3><p>Protection</p></div>
+    </article>
+    <article class="work"><img src="images/oeuvres/gardien-gauche.png" alt="Gardien du Cœur profil"><div><small>02</small><h3>LE GARDIEN DE L'ENTRE-MONDE</h3><p>Passage</p></div></article>
+    <article class="work"><img src="images/oeuvres/gardien-droite.png" alt="Gardien du Cœur profil"><div><small>03</small><h3>OFFICIER GENTLEMAN</h3><p>Élégance</p></div></article>
+  </div>
+</section>
+
+<section id="oeuvre" class="screen oeuvre-page">
+  <button class="back dark" data-go="gardiens-room">← RETOUR À L'ESPACE</button>
+  <div class="oeuvre-info"><span>ŒUVRE 01</span><h2>LE GARDIEN<br>DU CŒUR</h2><p>2026<br>ACIER PATINÉ ET INOX<br><br>H. 220 CM<br>L. 100 CM<br>P. 80 CM<br>POIDS : 60 KG</p><button id="toggle-gallery">MODE GALERIE</button></div>
+  <div class="oeuvre-image"><img id="main-art" src="images/oeuvres/gardien-face-proche.png" alt="Le Gardien du Cœur"></div>
+  <div class="thumbs">
+    <button data-img="images/oeuvres/gardien-face-proche.png"><img src="images/oeuvres/gardien-face-proche.png" alt=""></button>
+    <button data-img="images/oeuvres/gardien-gauche.png"><img src="images/oeuvres/gardien-gauche.png" alt=""></button>
+    <button data-img="images/oeuvres/gardien-droite.png"><img src="images/oeuvres/gardien-droite.png" alt=""></button>
+    <button data-img="images/oeuvres/gardien-detail.png"><img src="images/oeuvres/gardien-detail.png" alt=""></button>
+  </div>
+</section>
+
+<section id="atelier" class="screen atelier">
+  <img src="images/atelier/atelier.jpg" alt="Atelier de David-Romain Levasseur">
+  <div class="atelier-shade"></div><button class="back" data-go="collections">← RETOUR AUX COLLECTIONS</button>
+  <div class="atelier-copy"><span>L'ATELIER</span><h2>LÀ OÙ LA MATIÈRE<br>PREND VIE</h2></div>
+</section>
+</main>
+<script src="js/app.js"></script>
+</body></html>
