@@ -4833,6 +4833,24 @@ initialiseImages();
 chargerCatalogue().then(async () => {
   const hereButton = document.querySelector('[data-universe="here-to-love"]');
   if (hereButton) hereButton.hidden = false;
+  // Accès direct à un univers depuis un lien partagé.
+  const universDemande = new URLSearchParams(window.location.search).get("univers");
+  if (!oeuvreDemandee && universDemande &&
+      Object.prototype.hasOwnProperty.call(categoriesUnivers, universDemande)) {
+    const data = (universeData[langueActuelle] || universeData.fr)[universDemande];
+    if (data && !busy) {
+      busy = true;
+      try {
+        universeTitle.textContent = data.title;
+        universeSubtitle.textContent = data.subtitle;
+        afficherOeuvresUnivers(universDemande);
+        await fadeTo("universe");
+      } finally {
+        busy = false;
+      }
+    }
+    return;
+  }
   if (!oeuvreDemandee) return;
 
   // Recherche l'œuvre correspondant à l'identifiant dans l'URL
